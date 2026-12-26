@@ -1,0 +1,9 @@
+{
+  "name": "xo-ultimate-pro",
+  "version": "1.0.0",
+  "description": "Neon XO game with bot and online rooms",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "^4.21.2", "socket.io": "^4.8.1" },
+  "engines": { "node": ">=18" }
+}
