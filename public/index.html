@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b2b"><title>XO ULTIMATE PRO</title>
+<style>
+:root{--bg:#07142e;--panel:rgba(18,13,55,.88);--cyan:#22f6ff;--pink:#ff43e8;--gold:#ffe76c;--text:#f8f4ff;--muted:#b8b2df;--line:rgba(106,236,255,.75)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);font-family:system-ui,Tahoma,Arial;background:radial-gradient(circle at 50% 0,#1b4c83 0,#0c2450 35%,#070b26 78%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 8% 80%,#00eaff25,transparent 20%),radial-gradient(circle at 95% 65%,#ff39e625,transparent 18%)}
+button,input{font:inherit}button{cursor:pointer;border:0;color:inherit}
+.app{max-width:1450px;margin:auto;padding:14px;display:grid;grid-template-columns:290px minmax(320px,1fr) 290px;gap:14px;min-height:100vh;align-items:stretch}
+.panel,.board-wrap{background:var(--panel);border:1px solid #6aeaff8c;border-radius:24px;box-shadow:0 0 22px #22eaff25,inset 0 0 22px #9e5bff12}
+.panel{padding:15px;display:flex;flex-direction:column;gap:13px}
+.topbuttons{display:flex;gap:8px}.btn,.mode,.level,.choice{background:#111238;border:1px solid #8a78ff66;border-radius:15px;padding:12px 10px;font-weight:800;transition:.2s}
+.btn:hover,.mode:hover,.level:hover,.choice:hover{transform:translateY(-2px);filter:brightness(1.2)}
+.primary{background:linear-gradient(120deg,#ffe76c,#ffb82e);color:#26133c;box-shadow:0 0 15px #ffdb5588}
+.cyan{background:linear-gradient(120deg,#50f7ff,#00a9e9);color:#051a39;box-shadow:0 0 16px #23eaff66}
+.pink{background:linear-gradient(120deg,#f84cf1,#963cff);box-shadow:0 0 18px #ed4df177}
+.player{padding:17px;border-radius:20px;background:#121438;border:1px solid #ffffff24;display:flex;align-items:center;justify-content:space-between}
+.player.active{border:2px solid var(--pink);box-shadow:0 0 17px #fa45ed77}.player.bot.active{border-color:var(--cyan);box-shadow:0 0 17px #25efff66}
+.player-name{font-size:19px;font-weight:900}.symbol{font-size:36px;font-weight:1000}.score{font-size:34px;font-weight:1000;text-shadow:0 0 14px currentColor}
+.stats{display:flex;justify-content:space-around;color:var(--muted);font-weight:800}
+.status{text-align:center;font-size:28px;font-weight:1000;color:#fff;text-shadow:0 0 14px var(--pink);padding:7px}
+.board-wrap{padding:14px;display:flex;align-items:center;justify-content:center;min-height:560px;position:relative}
+.board{width:min(100%,650px);aspect-ratio:1;display:grid;gap:7px;padding:8px;border-radius:22px;background:#1a1040;box-shadow:0 0 25px #2beaff28}
+.cell{border:0;border-radius:8px;background:linear-gradient(145deg,#17113f,#21104d);display:grid;place-items:center;font-size:clamp(30px,7vw,90px);font-weight:1000;color:var(--cyan);text-shadow:0 0 18px currentColor;min-width:0;min-height:0}
+.cell.x{color:var(--pink)}.cell.o{color:var(--cyan)}.cell:disabled{cursor:default;opacity:1}.cell.win{background:#4b2771;box-shadow:inset 0 0 18px #fff5,0 0 16px #fff8}
+.section-title{font-size:12px;color:var(--muted);letter-spacing:1px;font-weight:900;margin:0 0 5px}
+.mode-list,.levels{display:grid;gap:8px}.mode{font-size:18px;text-align:center}.mode.selected{background:linear-gradient(120deg,#ec43ed,#a52dff);box-shadow:0 0 15px #ed43f588}
+.levels{grid-template-columns:repeat(3,1fr)}.level{padding:10px 3px}.level.selected{background:linear-gradient(120deg,#a4ff66,#2ddc9a);color:#082b27}
+.row{display:flex;gap:8px}.row>*{flex:1}.field{width:100%;padding:12px;border-radius:12px;border:1px solid #5d70a9;background:#090f2d;color:#fff;outline:none}
+.small{font-size:12px;color:var(--muted);line-height:1.6}.hide{display:none!important}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#fff;color:#16113b;padding:11px 18px;border-radius:30px;font-weight:900;box-shadow:0 5px 30px #0008;z-index:10}
+.modal{position:fixed;inset:0;background:#03071bdc;display:grid;place-items:center;padding:16px;z-index:20}.modal-card{max-width:420px;width:100%;background:#15113b;border:1px solid var(--cyan);border-radius:22px;padding:22px;box-shadow:0 0 30px #24eaff55;text-align:center}
+@media(max-width:950px){.app{grid-template-columns:1fr;max-width:720px}.board-wrap{min-height:unset;order:1}.left{order:2}.right{order:3}.board{width:min(100%,600px)}}
+@media(max-width:480px){.app{padding:8px;gap:9px}.panel{padding:12px}.board-wrap{padding:7px}.status{font-size:23px}}
+</style></head>
+<body>
+<div class="app">
+<aside class="panel left">
+ <div class="topbuttons"><button class="btn" id="styleBtn">🎨 Style</button><button class="btn" id="menuBtn">☰ Menu</button></div>
+ <div class="player active" id="playerX"><div><div class="symbol" style="color:var(--pink)">✕</div><div class="player-name">You</div></div><div class="score" id="scoreX">0</div></div>
+ <div class="stats"><span>Draws <b id="draws">0</b></span><span>🔥 <b id="streak">0</b></span></div>
+ <div class="player bot" id="playerO"><div><div class="symbol">◯</div><div class="player-name" id="opponentName">Bot</div></div><div class="score" id="scoreO">0</div></div>
+ <div class="status" id="status">Your turn!</div>
+ <div class="row"><button class="btn primary" id="hintBtn">💡 Hint</button><button class="btn" id="undoBtn">↶ Undo</button></div>
+ <button class="btn" id="newBtn">⟳ New Round</button>
+ <div class="small" id="onlineInfo">العب ضد البوت أو افتح غرفة أونلاين مع صديق.</div>
+</aside>
+<main class="board-wrap"><div class="board" id="board" aria-label="XO board"></div></main>
+<aside class="panel right">
+ <div><div class="section-title">MODE</div><div class="mode-list">
+ <button class="mode selected" data-mode="classic">Classic</button><button class="mode" data-mode="infinity">Infinity</button><button class="mode" data-mode="5">5×5</button><button class="mode" data-mode="6">6×6</button>
+ </div></div>
+ <div><div class="section-title">PLAY AGAINST</div><div class="row"><button class="choice cyan selected" id="botChoice">🤖 vs Bot</button><button class="choice" id="twoChoice">👥 2 Players</button></div></div>
+ <div><div class="section-title">LEVEL</div><div class="levels"><button class="level selected" data-level="easy">Easy</button><button class="level" data-level="medium">Medium</button><button class="level" data-level="hard">Hard</button></div></div>
+ <div><div class="section-title">ONLINE MULTIPLAYER</div><button class="btn pink" id="createRoom">＋ Create Room</button><div class="row"><input class="field" id="roomCode" placeholder="Room code"><button class="btn cyan" id="joinRoom">Join</button></div><div class="small" id="roomStatus">تحتاج إلى تشغيل السيرفر للعب أونلاين.</div></div>
+ <div class="row"><button class="btn" id="resetBtn">Reset Scores</button><button class="btn" id="soundBtn">🔊 Sound: On</button></div>
+ <div class="small">XO ULTIMATE PRO • Neon Edition</div>
+</aside></div>
+<div class="modal hide" id="resultModal"><div class="modal-card"><h2 id="resultTitle">Round finished!</h2><p id="resultText">Great game.</p><button class="btn primary" id="againBtn">Play Again</button></div></div>
+<div class="toast hide" id="toast"></div>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+let size=3,winNeed=3,mode='classic',level='easy',against='bot',board=[],turn='X',over=false,history=[],scores={X:0,O:0,D:0},streak=0,sound=true,socket=null,room=null,online=false,myMark='X',roomReady=false;
+const boardEl=$('board');
+function initSocket(){if(typeof io==='undefined')return;socket=io();socket.on('connect',()=>{$('roomStatus').textContent='السيرفر متصل وجاهز للأونلاين.'});socket.on('connect_error',()=>{$('roomStatus').textContent='تعذر الاتصال بالسيرفر؛ تأكد من تشغيله.'});socket.on('roomCreated',d=>{room=d.code;online=true;myMark='X';roomReady=false;$('roomCode').value=room;$('roomStatus').textContent='الغرفة '+room+' — ابعت الكود لصديقك وانتظر دخوله.';$('opponentName').textContent='Online Player';toast('تم إنشاء الغرفة: '+room)});socket.on('roomJoined',d=>{room=d.code;online=true;myMark='O';roomReady=true;$('roomStatus').textContent='انضممت للغرفة '+room;$('opponentName').textContent='Online Player';toast('تم الانضمام! دور X أولاً');});socket.on('playerJoined',()=>{roomReady=true;$('roomStatus').textContent='صديقك انضم — ابدأ اللعب!';toast('اللاعب الثاني وصل')});socket.on('state',s=>{if(s.size){size=s.size;winNeed=s.winNeed||3}board=s.board;turn=s.turn;over=s.over;history=s.history||[];render();setStatus(s.message|| (turn===myMark?'دورك!':'دور الخصم'));if(s.winner)finish(s.winner,false)});socket.on('roomError',m=>toast(m));socket.on('opponentLeft',()=>{roomReady=false;toast('اللاعب الآخر غادر الغرفة')})}
+function toast(t){$('toast').textContent=t;$('toast').classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.add('hide'),2600)}
+function setStatus(t){$('status').textContent=t;$('playerX').classList.toggle('active',turn==='X');$('playerO').classList.toggle('active',turn==='O')}
+function newBoard(){board=Array(size*size).fill('');turn='X';over=false;history=[];render();setStatus(online&&myMark==='O'?'في انتظار دور X':'Your turn!');$('resultModal').classList.add('hide')}
+function render(){boardEl.style.gridTemplateColumns='repeat('+size+',1fr)';boardEl.innerHTML='';board.forEach((v,i)=>{let b=document.createElement('button');b.className='cell '+(v==='X'?'x':v==='O'?'o':'');b.textContent=v==='X'?'×':v==='O'?'○':'';b.disabled=!!v||over||(online&&(!roomReady||turn!==myMark));b.onclick=()=>move(i);boardEl.appendChild(b)})}
+function lines(){let out=[];for(let r=0;r<size;r++)for(let c=0;c<size;c++){for(let [dr,dc] of [[0,1],[1,0],[1,1],[1,-1]]){let cells=[];for(let k=0;k<winNeed;k++){let rr=r+dr*k,cc=c+dc*k;if(rr<0||rr>=size||cc<0||cc>=size)break;cells.push(rr*size+cc)}if(cells.length===winNeed)out.push(cells)}}return out}
+function winnerOf(b){for(let line of lines()){let v=b[line[0]];if(v&&line.every(i=>b[i]===v))return v}return b.every(Boolean)?'D':null}
+function move(i){if(over||board[i]||(online&&(!roomReady||turn!==myMark)))return;if(online){socket.emit('makeMove',{room,index:i});return}history.push({board:[...board],turn});board[i]=turn;let w=winnerOf(board);if(w){over=true;render();finish(w,true);return}turn=turn==='X'?'O':'X';render();setStatus(turn==='X'?'Your turn!':against==='bot'?'Bot thinking...':"Player 2's turn");if(against==='bot'&&turn==='O')setTimeout(botMove,420)}
+function finish(w,update){if(update){if(w==='D'){scores.D++;streak=0}else{scores[w]++;if(w==='X')streak++;else streak=0}updateScores()}$('resultTitle').textContent=w==='D'?'Draw!':w==='X'?'You Win!':'You Lose!';$('resultText').textContent=w==='D'?'تعادل رائع!':w==='X'?'أحسنت! جولة ممتازة.':'حاول مرة أخرى، أنت تقدر!';$('resultModal').classList.remove('hide');setStatus(w==='D'?'Draw!':w==='X'?'You win!':'Bot wins!')}
+function updateScores(){$('scoreX').textContent=scores.X;$('scoreO').textContent=scores.O;$('draws').textContent=scores.D;$('streak').textContent=streak}
+function botMove(){if(over||turn!=='O')return;let empty=board.map((v,i)=>v?null:i).filter(v=>v!==null);if(!empty.length)return;let pick;
+if(level!=='easy'){pick=findTactical('O')??findTactical('X')}
+if(pick===undefined||pick===null){if(level==='hard'&&size===3)pick=minimax(board,'O').index;else if(level!=='easy'){pick=empty.find(i=>[4,0,2,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34].includes(i))} }
+if(pick===undefined||pick===null)pick=empty[Math.floor(Math.random()*empty.length)];history.push({board:[...board],turn});board[pick]='O';let w=winnerOf(board);if(w){over=true;render();finish(w,true);return}turn='X';render();setStatus('Your turn!')}
+function findTactical(mark){for(let i=0;i<board.length;i++)if(!board[i]){let b=[...board];b[i]=mark;if(winnerOf(b)===mark)return i}return null}
+function minimax(b,p){let w=winnerOf(b);if(w==='O')return {score:10};if(w==='X')return {score:-10};if(w==='D')return {score:0};let best={score:p==='O'?-Infinity:Infinity,index:null};for(let i=0;i<b.length;i++)if(!b[i]){b[i]=p;let s=minimax(b,p==='O'?'X':'O').score;b[i]='';if(p==='O'?s>best.score:s<best.score)best={score:s,index:i}}return best}
+$('newBtn').onclick=()=>{if(online){socket.emit('newRound',{room});return}newBoard()};
+$('againBtn').onclick=()=>{if(online)socket.emit('newRound',{room});else newBoard()};
+$('undoBtn').onclick=()=>{if(online){toast('التراجع غير متاح في اللعب الأونلاين');return}if(!history.length)return;let h=history.pop();board=h.board;turn=h.turn;over=false;render();setStatus(turn==='X'?'Your turn!':"Player 2's turn")};
+$('hintBtn').onclick=()=>{if(over||online){toast('التلميح متاح في اللعب الفردي فقط');return}let i=findTactical('X')??findTactical('O')??board.findIndex(v=>!v);if(i>=0){let cell=boardEl.children[i];cell.style.outline='3px solid var(--gold)';setTimeout(()=>cell.style.outline='',900)}};
+$('resetBtn').onclick=()=>{scores={X:0,O:0,D:0};streak=0;updateScores();newBoard()};
+$('botChoice').onclick=()=>setAgainst('bot');$('twoChoice').onclick=()=>setAgainst('two');
+function setAgainst(v){if(online){toast('اخرج من الغرفة أولاً');return}against=v;$('botChoice').classList.toggle('selected',v==='bot');$('twoChoice').classList.toggle('selected',v==='two');$('opponentName').textContent=v==='bot'?'Bot':'Player 2';newBoard()}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{if(online){toast('لا يمكن تغيير الوضع أثناء الغرفة');return}document.querySelectorAll('[data-mode]').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');mode=b.dataset.mode;size=mode==='5'?5:mode==='6'?6:3;winNeed=mode==='5'?4:mode==='6'?4:3;newBoard()});
+document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-level]').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');level=b.dataset.level});
+$('soundBtn').onclick=()=>{sound=!sound;$('soundBtn').textContent='🔊 Sound: '+(sound?'On':'Off')};
+$('styleBtn').onclick=()=>{let colors=[['#22f6ff','#ff43e8'],['#8cff67','#ffe76c'],['#ff9d42','#67a6ff']];let n=(Number(document.body.dataset.theme||0)+1)%colors.length;document.body.dataset.theme=n;document.documentElement.style.setProperty('--cyan',colors[n][0]);document.documentElement.style.setProperty('--pink',colors[n][1])};
+$('menuBtn').onclick=()=>toast('XO ULTIMATE PRO — اختر الوضع وابدأ اللعب!');
+$('createRoom').onclick=()=>{if(!socket){toast('شغّل السيرفر أولاً');return}socket.emit('createRoom',{size,winNeed,mode})};
+$('joinRoom').onclick=()=>{if(!socket)return toast('شغّل السيرفر أولاً');let code=$('roomCode').value.trim().toUpperCase();if(code)socket.emit('joinRoom',{code})};
+function onlineReset(){if(!online)return;against='online';$('opponentName').textContent='Online Player'}
+initSocket();newBoard();
+})();
+</script></body></html>
