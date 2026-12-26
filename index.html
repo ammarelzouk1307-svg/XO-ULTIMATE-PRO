@@ -115,59 +115,44 @@ html,body{width:100%;height:100%;min-height:0;overflow:hidden!important;overscro
 @media(max-width:950px) and (orientation:landscape){.cell.x::before,.cell.o::before{width:76%;height:76%}.cell.o::before{border-width:clamp(5px,1.5vh,10px)}}
 
 
-/* Reference screenshot inspired full neon game layout */
-body{background:radial-gradient(ellipse at 50% 55%,#253a91 0%,#124b83 48%,#06143c 100%);font-family:"Trebuchet MS",system-ui,Tahoma,Arial}
-body:before{background:radial-gradient(circle at 8% 90%,#39ffe455,transparent 23%),radial-gradient(circle at 94% 90%,#ff39e655,transparent 25%),linear-gradient(115deg,#14b8cc18,#ff43e818)}
-.app{max-width:none;height:100dvh;min-height:0;padding:10px 12px;gap:14px;grid-template-columns:minmax(285px,22.5vw) minmax(0,1fr) minmax(285px,22.5vw);direction:ltr}
-.panel{direction:ltr;background:transparent;border:0;border-radius:0;box-shadow:none;padding:4px;gap:12px;overflow:auto}
-.left{grid-column:1}.board-wrap{grid-column:2;grid-row:1;background:rgba(19,10,53,.88);border:1px solid #bba5ff;border-radius:38px;box-shadow:0 0 22px #37eaff25,inset 0 0 28px #8b43ff18;padding:18px;min-height:0}
-.right{grid-column:3;grid-row:1}
-.topbuttons .btn{flex:1;background:#11183d;border:2px solid #7778ba;border-radius:17px;font-size:clamp(16px,1.8vw,24px);height:70px}
+/* Clean reference-inspired neon layout — single coherent override */
+body{background:radial-gradient(ellipse at 50% 45%,#253a91 0%,#124b83 48%,#06143c 100%);font-family:system-ui,Tahoma,Arial}
+body:before{background:radial-gradient(circle at 8% 90%,#39ffe455,transparent 23%),radial-gradient(circle at 94% 90%,#ff39e655,transparent 25%)}
+.app{max-width:none;height:100dvh;min-height:0;padding:10px 12px;gap:14px;grid-template-columns:minmax(250px,22vw) minmax(0,1fr) minmax(250px,22vw);direction:ltr;overflow:hidden}
+.panel{direction:ltr;background:transparent;border:0;border-radius:0;box-shadow:none;padding:4px;gap:12px;overflow-y:auto;min-width:0}
+.left{grid-column:1;grid-row:1}.board-wrap{grid-column:2;grid-row:1;background:rgba(19,10,53,.9);border:1px solid #bba5ff;border-radius:32px;box-shadow:0 0 22px #37eaff25,inset 0 0 28px #8b43ff18;padding:18px;min-height:0}.right{grid-column:3;grid-row:1}
+.topbuttons .btn{flex:1;background:#11183d;border:2px solid #7778ba;border-radius:17px;font-size:clamp(16px,1.8vw,24px);height:64px}
 .topbuttons .btn:first-child{border-color:#ffe76c;box-shadow:0 0 12px #ffe76c55}
-.player{background:#111339;border:1px solid #6e68b7;border-radius:22px;min-height:100px;padding:13px 16px;direction:ltr}
-.player>div:first-child{display:flex;align-items:center;gap:14px}
-.player.active{border:3px solid var(--pink);box-shadow:0 0 18px #fa45ed88}
-.player.bot.active{border-color:var(--cyan)}
-.player .symbol{font-size:clamp(36px,4vw,60px);line-height:1;text-shadow:0 0 16px currentColor}
-.player-name{font-size:clamp(18px,1.8vw,27px)}
-.score{font-size:clamp(34px,3.5vw,52px)}
-.stats{font-size:clamp(15px,1.6vw,23px);justify-content:center;gap:24px;color:#c3baff}
-.status{font-size:clamp(28px,3vw,48px);text-shadow:0 0 18px var(--pink);padding:12px 2px}
-.left .row{flex-direction:column;gap:7px}
-.left .row .btn,.left>#newBtn{height:64px;font-size:clamp(17px,1.7vw,25px);border-radius:16px}
-.left .row .primary{border:2px solid #ffe76c}
-.left .row .btn:not(.primary){background:linear-gradient(120deg,#ffe76c,#ffb82e);color:#27123f}
-.left .small{display:none}
-.board{width:100%;height:100%;max-width:none;max-height:none;aspect-ratio:auto;background:transparent;box-shadow:none;border-radius:0;gap:0;padding:0;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}
+.player{background:#111339;border:1px solid #6e68b7;border-radius:20px;min-height:88px;padding:12px 14px;direction:ltr}
+.player>div:first-child{display:flex;align-items:center;gap:12px}
+.player.active{border:2px solid var(--pink);box-shadow:0 0 18px #fa45ed88}.player.bot.active{border-color:var(--cyan)}
+.player .symbol{font-size:clamp(32px,3.5vw,52px);line-height:1;text-shadow:0 0 16px currentColor}
+.player-name{font-size:clamp(17px,1.7vw,25px)}.score{font-size:clamp(30px,3vw,46px)}
+.stats{font-size:clamp(14px,1.4vw,21px);justify-content:center;gap:24px;color:#c3baff}
+.status{font-size:clamp(26px,2.8vw,42px);text-shadow:0 0 18px var(--pink);padding:10px 2px}
+.left .row{flex-direction:column;gap:7px}.left .row .btn,.left>#newBtn{min-height:58px;font-size:clamp(16px,1.6vw,23px);border-radius:16px}
+.left .row .primary{border:2px solid #ffe76c}.left .row .btn:not(.primary){background:linear-gradient(120deg,#ffe76c,#ffb82e);color:#27123f}
+.board{width:100%;height:100%;max-width:none;max-height:none;aspect-ratio:auto;background:transparent;box-shadow:none;border-radius:0;padding:0;gap:0;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}
 .cell{background:transparent;border-radius:0;box-shadow:none!important;border:0;position:relative}
-.cell:nth-child(1),.cell:nth-child(2),.cell:nth-child(4),.cell:nth-child(5),.cell:nth-child(7),.cell:nth-child(8){border-right:3px solid #80f5ff;box-shadow:2px 0 8px #3eeeff44!important}
-.cell:nth-child(-n+6){border-bottom:3px solid #80f5ff;box-shadow:0 2px 8px #3eeeff44!important}
-.cell.x::before,.cell.o::before{width:72%;height:72%;filter:drop-shadow(0 0 13px currentColor)}
-.cell.x::before{background:var(--pink)}
-.cell.o::before{border-width:clamp(9px,1.4vw,17px);box-shadow:0 0 20px var(--cyan)}
-.right .mode-list{grid-template-columns:1fr;gap:12px}
-.right .mode{height:78px;border-radius:17px;background:#111339;border:1px solid #6e68b7;font-size:clamp(20px,2vw,30px);font-weight:900}
+.cell:nth-child(3n+1),.cell:nth-child(3n+2){border-right:3px solid #80f5ff}
+.cell:nth-child(-n+6){border-bottom:3px solid #80f5ff}
+.cell.x,.cell.o{font-size:0}
+.cell.x::before{content:"";width:72%;height:72%;background:var(--pink);clip-path:polygon(0 8%,8% 0,50% 42%,92% 0,100% 8%,58% 50%,100% 92%,92% 100%,50% 58%,8% 100%,0 92%,42% 50%);filter:drop-shadow(0 0 13px var(--pink))}
+.cell.o::before{content:"";width:72%;height:72%;border:clamp(8px,1.3vw,15px) solid var(--cyan);border-radius:50%;box-shadow:0 0 20px var(--cyan),inset 0 0 10px #22f6ff33}
+.right .mode-list{grid-template-columns:1fr;gap:10px}
+.right .mode{min-height:68px;border-radius:16px;background:#111339;border:1px solid #6e68b7;font-size:clamp(19px,1.8vw,27px);font-weight:900}
 .right .mode.selected{background:linear-gradient(120deg,#ed43ed,#a52dff);border:2px solid #ff9cff;box-shadow:0 0 17px #ed43f588}
-.right .section-title{font-size:14px;letter-spacing:1.5px;color:#bcb3ff}
-.right .choice{height:58px;border-radius:16px;font-size:clamp(14px,1.4vw,21px)}
-.right .levels{gap:5px}
-.right .level{font-size:clamp(13px,1.3vw,20px);border-radius:14px}
+.right .section-title{font-size:13px;letter-spacing:1.4px;color:#bcb3ff}
+.right .choice{min-height:54px;border-radius:14px;font-size:clamp(13px,1.3vw,19px)}
+.right .level{font-size:clamp(13px,1.2vw,18px);border-radius:12px}
 .right .level.selected{box-shadow:0 0 14px #8cff6755}
-.right>div:nth-child(4),.right>div:nth-child(5),.right>.small{display:none}
-.right:after{content:"More⌄";display:block;text-align:center;background:#16123e;border:2px solid #b18cff;border-radius:16px;padding:20px;font-weight:900;font-size:24px;color:#e5d9ff;cursor:pointer}
-.app:after{content:"Tic Tac Toe Ultimate  ✨";position:fixed;bottom:0;left:0;right:0;height:24px;background:#f7f8ff;color:#14314b;text-align:right;padding:2px 12px;font-size:13px;font-weight:900;z-index:3}
+@media(min-width:951px) and (max-height:680px){.panel{gap:7px}.topbuttons .btn{height:48px}.player{min-height:70px;padding:8px}.status{padding:3px;font-size:23px}.left .row .btn,.left>#newBtn{min-height:43px}.right .mode{min-height:50px}}
 @media(max-width:950px){
  .app{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr);height:100dvh;padding:6px;gap:6px}
  .board-wrap{grid-column:1;grid-row:1;border-radius:24px;padding:7px}
  .board{width:min(100%,calc(100dvh - 100px),calc(100vw - 18px));height:auto;aspect-ratio:1}
  .left,.right{display:none}
- .app:after{height:18px;font-size:10px}
 }
-@media(min-width:951px) and (max-height:650px){
- .topbuttons .btn{height:48px}.player{min-height:74px;padding:8px}.status{padding:3px;font-size:24px}
- .left .row .btn,.left>#newBtn{height:46px}.right .mode{height:56px}.panel{gap:7px}
-}
-
 </style></head>
 <body>
 <div class="app">
