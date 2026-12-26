@@ -105,6 +105,15 @@ html,body{width:100%;height:100%;min-height:0;overflow:hidden!important;overscro
  .left,.right{display:none}
 }
 
+
+/* Strong proportional XO symbols + responsive sizing */
+.cell{position:relative;display:grid;place-items:center;line-height:1;font-weight:1000;overflow:hidden}
+.cell.x,.cell.o{font-size:0}
+.cell.x::before{content:"";width:72%;height:72%;background:var(--pink);clip-path:polygon(0 8%,8% 0,50% 42%,92% 0,100% 8%,58% 50%,100% 92%,92% 100%,50% 58%,8% 100%,0 92%,42% 50%);filter:drop-shadow(0 0 12px var(--pink));}
+.cell.o::before{content:"";width:72%;height:72%;border:clamp(7px,1.2vw,15px) solid var(--cyan);border-radius:50%;box-shadow:0 0 16px var(--cyan),inset 0 0 10px #22f6ff33}
+@media(max-width:950px) and (orientation:portrait){.cell.x::before,.cell.o::before{width:75%;height:75%}.cell.o::before{border-width:clamp(6px,2vw,12px)}}
+@media(max-width:950px) and (orientation:landscape){.cell.x::before,.cell.o::before{width:76%;height:76%}.cell.o::before{border-width:clamp(5px,1.5vh,10px)}}
+
 </style></head>
 <body>
 <div class="app">
